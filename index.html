@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aaron Cherian — AI, ML & Automation Engineer</title>
+<meta name="description" content="Aaron Cherian builds AI, machine-learning and automation systems end to end — from concept to production. Sole AI engineer across a COO organisation; MSc (Distinction), Cranfield." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0C1116; --ink2:#121A22; --panel:#0F161D;
+    --line:#22303C; --line2:#2C3D4B;
+    --text:#E8EEF2; --muted:#8A9AA8; --faint:#5C6B78;
+    --amber:#FFB454; --amber-dim:#C98A38; --cyan:#5BD2E6;
+    --glow:rgba(255,180,84,.16);
+    --maxw:1120px;
+    --display:"Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --body:"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--ink); color:var(--text);
+    font-family:var(--body); font-size:17px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--amber); color:#1a1206;}
+  :focus-visible{outline:2px solid var(--cyan); outline-offset:3px; border-radius:2px;}
+  .skip{position:absolute; left:-9999px; top:0; background:var(--amber); color:#161009; padding:.6rem 1rem; z-index:200;}
+  .skip:focus{left:1rem; top:1rem;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:.7em;}
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--amber-dim);}
+
+  /* ---- instrument frame ---- */
+  .frame{position:fixed; inset:0; pointer-events:none; z-index:50;}
+  .tick{position:fixed; width:14px; height:14px; border-color:var(--line2); border-style:solid; border-width:0; opacity:.8;}
+  .tick.tl{top:16px; left:16px; border-top-width:1px; border-left-width:1px;}
+  .tick.tr{top:16px; right:16px; border-top-width:1px; border-right-width:1px;}
+  .tick.bl{bottom:16px; left:16px; border-bottom-width:1px; border-left-width:1px;}
+  .tick.br{bottom:16px; right:16px; border-bottom-width:1px; border-right-width:1px;}
+  .status{position:fixed; bottom:18px; left:0; right:0; text-align:center; font-family:var(--mono); font-size:11px; letter-spacing:.18em; color:var(--faint);}
+  .status b{color:var(--cyan); font-weight:500;}
+
+  /* ---- top bar ---- */
+  header.bar{position:fixed; top:0; left:0; right:0; z-index:60; backdrop-filter:blur(8px); border-bottom:1px solid transparent; transition:border-color .3s, background .3s;}
+  header.bar.scrolled{background:rgba(12,17,22,.72); border-bottom-color:var(--line);}
+  .bar .wrap{display:flex; align-items:center; justify-content:space-between; height:62px;}
+  .mark{font-family:var(--mono); font-size:13px; letter-spacing:.08em; color:var(--text);}
+  .mark span{color:var(--amber);}
+  .kbd{font-family:var(--mono); font-size:12px; color:var(--muted); border:1px solid var(--line2); border-radius:7px; padding:.4em .7em; display:inline-flex; gap:.5em; align-items:center; background:var(--ink2); cursor:pointer; transition:border-color .2s, color .2s;}
+  .kbd:hover{border-color:var(--amber-dim); color:var(--text);}
+  .kbd kbd{font-family:inherit; color:var(--amber); background:none; padding:0;}
+
+  /* ---- hero ---- */
+  .hero{position:relative; min-height:100svh; display:flex; align-items:center; padding-top:62px;}
+  #scope{position:absolute; inset:0; width:100%; height:100%; z-index:0;}
+  .hero .wrap{position:relative; z-index:2;}
+  .hero h1{font-family:var(--display); font-weight:700; letter-spacing:-.02em; line-height:.98; margin:.2em 0 .15em; font-size:clamp(2.8rem, 9vw, 6.6rem);}
+  .hero h1 .ln{display:block; opacity:0; transform:translateY(18px); animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;}
+  .hero h1 .ln:nth-child(2){animation-delay:.09s;}
+  .typed{font-family:var(--mono); font-size:clamp(1rem,2.3vw,1.35rem); color:var(--muted); min-height:1.6em; margin-bottom:1.8rem; opacity:0; animation:rise .9s .3s forwards;}
+  .typed .cursor{color:var(--amber); animation:blink 1s steps(1) infinite;}
+  .typed b{color:var(--text); font-weight:500;}
+  .lead{max-width:46ch; color:var(--muted); font-size:1.06rem; opacity:0; animation:rise .9s .42s forwards;}
+  .lead b{color:var(--text); font-weight:500;}
+  .cta{display:flex; flex-wrap:wrap; gap:14px; margin-top:2rem; opacity:0; animation:rise .9s .54s forwards;}
+  .btn{font-family:var(--mono); font-size:13.5px; letter-spacing:.04em; padding:.85em 1.3em; border-radius:10px; border:1px solid var(--line2); display:inline-flex; align-items:center; gap:.6em; transition:transform .18s, border-color .2s, background .2s, color .2s;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn.solid{background:var(--amber); color:#191205; border-color:var(--amber); font-weight:500;}
+  .btn.solid:hover{background:#ffc06f;}
+  .btn.ghost:hover{border-color:var(--cyan); color:var(--cyan);}
+  .scrollcue{position:absolute; bottom:62px; left:50%; transform:translateX(-50%); z-index:2; font-family:var(--mono); font-size:11px; letter-spacing:.2em; color:var(--faint); display:flex; flex-direction:column; align-items:center; gap:.6em; opacity:0; animation:rise 1s .8s forwards;}
+  .scrollcue .bar2{width:1px; height:34px; background:linear-gradient(var(--amber-dim), transparent); position:relative; overflow:hidden;}
+  .scrollcue .bar2::after{content:""; position:absolute; top:-50%; left:0; width:1px; height:50%; background:var(--amber); animation:drop 1.8s ease-in-out infinite;}
+
+  @keyframes rise{to{opacity:1; transform:none;}}
+  @keyframes blink{50%{opacity:0;}}
+  @keyframes drop{0%{top:-50%;}100%{top:100%;}}
+
+  /* ---- generic section ---- */
+  .sec{position:relative; padding:clamp(72px,11vw,128px) 0; border-top:1px solid var(--line);}
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:1.5rem; margin-bottom:3rem; flex-wrap:wrap;}
+  .sec-head h2{font-family:var(--display); font-weight:600; font-size:clamp(1.7rem,4vw,2.5rem); letter-spacing:-.015em; margin:.5rem 0 0;}
+  .sec-head p{color:var(--muted); max-width:42ch; margin:0;}
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s, transform .7s;}
+  .reveal.in{opacity:1; transform:none;}
+
+  /* ---- about + metrics ---- */
+  .about-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:clamp(2rem,5vw,4.5rem); align-items:start;}
+  .about p{margin:0 0 1.1em; color:#C7D2DB;}
+  .about p b{color:var(--text);}
+  .metrics{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+  .metric{background:var(--panel); padding:1.4rem 1.3rem;}
+  .metric .n{font-family:var(--display); font-weight:600; font-size:2rem; color:var(--amber); letter-spacing:-.01em;}
+  .metric .l{font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; color:var(--muted); margin-top:.3em; line-height:1.5;}
+
+  /* ---- work cards ---- */
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  .card{position:relative; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:1.5rem 1.4rem 1.6rem; overflow:hidden; transition:transform .25s, border-color .25s; min-height:208px; display:flex; flex-direction:column;}
+  .card::before{content:""; position:absolute; inset:0; background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%), var(--glow), transparent 60%); opacity:0; transition:opacity .3s;}
+  .card:hover{transform:translateY(-4px); border-color:var(--line2);}
+  .card:hover::before{opacity:1;}
+  .card .ix{font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:.1em;}
+  .card h3{font-family:var(--display); font-weight:600; font-size:1.18rem; margin:.7rem 0 .5rem; position:relative;}
+  .card p{margin:0; color:var(--muted); font-size:.97rem; position:relative; flex:1;}
+  .card .tags{display:flex; flex-wrap:wrap; gap:.4em; margin-top:1.1rem; position:relative;}
+  .tag{font-family:var(--mono); font-size:10.5px; letter-spacing:.04em; color:var(--cyan); border:1px solid var(--line2); border-radius:20px; padding:.32em .75em;}
+
+  /* ---- timeline ---- */
+  .tl{border-top:1px solid var(--line);}
+  .row{border-bottom:1px solid var(--line); padding:0;}
+  .row button{all:unset; cursor:pointer; display:grid; grid-template-columns:130px 1fr auto; gap:1.5rem; align-items:baseline; width:100%; padding:1.5rem 0; transition:color .2s;}
+  .row button:hover .role{color:var(--amber);}
+  .row .yr{font-family:var(--mono); font-size:12.5px; color:var(--faint); letter-spacing:.04em;}
+  .row .role{font-family:var(--display); font-weight:600; font-size:1.22rem; transition:color .2s;}
+  .row .org{font-family:var(--mono); font-size:12.5px; color:var(--muted);}
+  .row .pm{font-family:var(--mono); color:var(--amber); font-size:1.2rem; line-height:1;}
+  .row .detail{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+  .row .detail .inner{padding:0 0 1.7rem 0; display:grid; grid-template-columns:130px 1fr; gap:1.5rem;}
+  .row .detail ul{margin:0; padding:0; list-style:none; grid-column:2;}
+  .row .detail li{position:relative; padding-left:1.3em; margin-bottom:.6em; color:#C7D2DB; font-size:.98rem;}
+  .row .detail li::before{content:"›"; position:absolute; left:0; color:var(--amber); font-family:var(--mono);}
+  .row[aria-expanded="true"] .pm{transform:rotate(45deg);}
+
+  /* ---- skills ---- */
+  .skills{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .skill h4{font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--amber); margin:0 0 1rem; padding-bottom:.7rem; border-bottom:1px solid var(--line);}
+  .skill ul{list-style:none; margin:0; padding:0;}
+  .skill li{color:var(--muted); font-size:.95rem; padding:.32em 0;}
+
+  /* ---- contact ---- */
+  .contact{text-align:center;}
+  .contact h2{font-family:var(--display); font-weight:700; font-size:clamp(2rem,6vw,3.6rem); letter-spacing:-.02em; margin:0 0 .4em; line-height:1.04;}
+  .contact .em{color:var(--amber);}
+  .contact p{color:var(--muted); max-width:40ch; margin:0 auto 2rem;}
+
+  footer{border-top:1px solid var(--line); padding:2.2rem 0;}
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-family:var(--mono); font-size:12px; color:var(--faint); letter-spacing:.04em;}
+  footer a:hover{color:var(--amber);}
+
+  /* ---- command palette ---- */
+  .pal{position:fixed; inset:0; z-index:120; display:none; align-items:flex-start; justify-content:center; padding-top:14vh; background:rgba(6,9,12,.66); backdrop-filter:blur(4px);}
+  .pal.open{display:flex;}
+  .palbox{width:min(560px,92vw); background:var(--ink2); border:1px solid var(--line2); border-radius:16px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.6); animation:rise .25s ease;}
+  .palbox input{width:100%; border:0; background:none; color:var(--text); font-family:var(--body); font-size:1.05rem; padding:1.1rem 1.3rem; border-bottom:1px solid var(--line);}
+  .palbox input:focus{outline:none;}
+  .pallist{max-height:46vh; overflow:auto;}
+  .palitem{display:flex; align-items:center; gap:1rem; padding:.85rem 1.3rem; cursor:pointer; border-left:2px solid transparent;}
+  .palitem .ic{font-family:var(--mono); color:var(--amber); width:1.4em; text-align:center;}
+  .palitem .lb{flex:1;}
+  .palitem .hint{font-family:var(--mono); font-size:11px; color:var(--faint);}
+  .palitem.active{background:var(--panel); border-left-color:var(--amber);}
+  .palfoot{font-family:var(--mono); font-size:11px; color:var(--faint); padding:.7rem 1.3rem; border-top:1px solid var(--line); display:flex; gap:1.5rem;}
+
+  /* ---- responsive ---- */
+  @media (max-width:900px){
+    .about-grid{grid-template-columns:1fr;}
+    .cards{grid-template-columns:1fr 1fr;}
+    .skills{grid-template-columns:1fr 1fr;}
+    .row button{grid-template-columns:90px 1fr auto; gap:1rem;}
+    .row .detail .inner{grid-template-columns:1fr;}
+    .row .detail ul{grid-column:1;}
+  }
+  @media (max-width:560px){
+    body{font-size:16px;}
+    .cards{grid-template-columns:1fr;}
+    .skills{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:1fr;}
+    .status{display:none;}
+    .kbd{display:none;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; scroll-behavior:auto !important; transition:none !important;}
+    .reveal{opacity:1; transform:none;}
+    .hero h1 .ln,.typed,.lead,.cta,.scrollcue{opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<div class="frame" aria-hidden="true">
+  <i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+</div>
+<div class="status" aria-hidden="true">SYS · <b>ONLINE</b> &nbsp;|&nbsp; <span id="coord">x000 y000</span> &nbsp;|&nbsp; LIVERPOOL, UK</div>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">AC<span>.</span> <span style="color:var(--muted)">// aaron cherian</span></a>
+    <button class="kbd" id="palTrigger" aria-label="Open command menu"><kbd>⌘</kbd> K &nbsp;menu</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <canvas id="scope" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="eyebrow">AI · Machine Learning · Automation</p>
+      <h1><span class="ln">Aaron</span><span class="ln">Cherian</span></h1>
+      <div class="typed" aria-label="I build AI systems end to end."><span id="tt"></span><span class="cursor">▋</span></div>
+      <p class="lead">I build <b>AI, machine-learning and automation systems</b> end to end — from a messy, undefined problem through to something running in production that people actually use. Currently the sole AI engineer across a COO organisation.</p>
+      <div class="cta">
+        <a class="btn solid" href="#work">View selected work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+        <a class="btn ghost" id="cvBtn" href="Aaron_Cherian_CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+    <div class="scrollcue" aria-hidden="true">SCROLL<div class="bar2"></div></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about reveal">
+          <p class="eyebrow" style="margin-bottom:1.4rem">01 — Profile</p>
+          <p>I'm an AI and data engineer with an <b>MSc (Distinction) in Applied Artificial Intelligence</b> from Cranfield. My work sits where data science, AI engineering and operations meet: I find where a business runs inefficiently, then design, build and ship the system that fixes it.</p>
+          <p>At <b>EA Technology</b> I'm the only AI engineer across the COO organisation — so I choose the tools, build the systems and own the outcomes. I also co-founded <b>Samey AI</b>, an AI work assistant for legal and finance teams.</p>
+          <p>I started in <b>controls and robotics engineering</b>, rebuilding production lines from first principles. That instinct — strip a process to its mechanics, then make it measurably better — is still how I work, now pointed at AI.</p>
+        </div>
+        <div class="metrics reveal" id="metrics">
+          <div class="metric"><div class="n" data-to="5" data-suffix=" hrs">0</div><div class="l">of daily manual work removed via automation</div></div>
+          <div class="metric"><div class="n" data-to="12" data-suffix=" wks">0</div><div class="l">cut from the FY27 budgeting cycle</div></div>
+          <div class="metric"><div class="n" data-to="35" data-suffix="%">0</div><div class="l">production downtime cut (controls era)</div></div>
+          <div class="metric"><div class="n" data-to="10" data-prefix="+" data-rev="1">0</div><div class="l">analytics dashboards shipped to clients</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">02 — Selected work</p><h2>Systems I've shipped</h2></div>
+        <p>A sample of things taken from idea to something running and relied on. Built solo, end to end.</p>
+      </div>
+      <div class="cards" id="cards">
+        <article class="card reveal" tabindex="0">
+          <div class="ix">/01</div>
+          <h3>Competitor &amp; M&amp;A analysis engine</h3>
+          <p>An LLM / generative-AI tool that turns large, messy market data into decision-ready briefings. Adopted by the senior leadership team to shape strategy.</p>
+          <div class="tags"><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">Python</span></div>
+        </article>
+        <article class="card reveal" tabindex="0">
+          <div class="ix">/02</div>
+          <h3>FY27 Account Planner</h3>
+          <p>A Dash/Plotly web app with SQL Server persistence, a custom Gantt view and dependency-cascade logic for planning strategic accounts.</p>
+          <div class="tags"><span class="tag">Dash/Plotly</span><span class="tag">SQL Server</span></div>
+        </article>
+        <article class="card reveal" tabindex="0">
+          <div class="ix">/03</div>
+          <h3>Operational dashboards</h3>
+          <p>Real-time Power BI and Dash dashboards on large, complex DNO datasets — replacing fragile spreadsheets and saving ~2 hours of reporting a day.</p>
+          <div class="tags"><span class="tag">Power BI</span><span class="tag">SQL</span></div>
+        </article>
+        <article class="card reveal" tabindex="0">
+          <div class="ix">/04</div>
+          <h3>Automation workflows</h3>
+          <p>Python pipelines that removed 4–5 hours of daily manual processing, freeing a team to do higher-value work.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Automation</span></div>
+        </article>
+        <article class="card reveal" tabindex="0">
+          <div class="ix">/05</div>
+          <h3>Samey AI <span style="color:var(--cyan);font-family:var(--mono);font-size:.7em">— co-founder</span></h3>
+          <p>An AI work assistant for legal and finance teams. Owning product direction from concept — the founder side of building.</p>
+          <div class="tags"><span class="tag">Product</span><span class="tag">LLMs</span></div>
+        </article>
+        <article class="card reveal" tabindex="0">
+          <div class="ix">/06</div>
+          <h3>AI-driven FY27 planning</h3>
+          <p>Automation built into the finance workflow that accelerated the budgeting cycle by roughly 12 weeks.</p>
+          <div class="tags"><span class="tag">Finance</span><span class="tag">Automation</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="sec" id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">03 — Track record</p><h2>Where I've built</h2></div>
+        <p>Select a role to expand. Manufacturing controls → data science → AI.</p>
+      </div>
+      <div class="tl reveal" id="timeline">
+        <div class="row">
+          <button aria-expanded="false">
+            <span class="yr">2024 — NOW</span>
+            <span><span class="role">Performance, Planning &amp; CI Lead (AI)</span><br><span class="org">EA Technology · Capenhurst, UK</span></span>
+            <span class="pm">+</span>
+          </button>
+          <div class="detail"><div class="inner"><ul>
+            <li>Sole AI engineer across the COO organisation; own AI, automation and operational reporting end to end.</li>
+            <li>Promoted from Graduate Consultant → AI Integration Specialist → current lead role.</li>
+            <li>Built the automation, dashboards and AI tooling above — concept to production.</li>
+          </ul></div></div>
+        </div>
+        <div class="row">
+          <button aria-expanded="false">
+            <span class="yr">2024 — NOW</span>
+            <span><span class="role">Co-founder</span><br><span class="org">Samey AI · AI assistant for legal &amp; finance</span></span>
+            <span class="pm">+</span>
+          </button>
+          <div class="detail"><div class="inner"><ul>
+            <li>Co-founded an AI work assistant for legal and finance teams.</li>
+            <li>Own product direction from concept — the zero-to-one side of building.</li>
+          </ul></div></div>
+        </div>
+        <div class="row">
+          <button aria-expanded="false">
+            <span class="yr">2023 — 2024</span>
+            <span><span class="role">Data Scientist</span><br><span class="org">Reliable Insights · Lancaster, UK</span></span>
+            <span class="pm">+</span>
+          </button>
+          <div class="detail"><div class="inner"><ul>
+            <li>Built a full-stack Python analytics platform that cut data processing time by 40%.</li>
+            <li>Delivered 10+ dashboards for clients including Lucideon and Mitsubishi Electric.</li>
+            <li>Built cloud-native data pipelines (Azure, NiFi, Docker), cutting delivery cycles by 30%.</li>
+          </ul></div></div>
+        </div>
+        <div class="row">
+          <button aria-expanded="false">
+            <span class="yr">2020 — 2022</span>
+            <span><span class="role">Controls &amp; R&amp;D Engineer</span><br><span class="org">Jendamark · Pune, India</span></span>
+            <span class="pm">+</span>
+          </button>
+          <div class="detail"><div class="inner"><ul>
+            <li>Lifted line efficiency 25%, cut downtime 35%, raised throughput 20%.</li>
+            <li>Programmed FANUC/YASKAWA robots and deployed Keyence/Cognex/SICK vision systems.</li>
+            <li>Awarded Employee of the Year for contribution and innovation.</li>
+          </ul></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="sec" id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><p class="eyebrow">04 — Toolkit</p><h2>What I work with</h2></div></div>
+      <div class="skills reveal">
+        <div class="skill"><h4>AI &amp; ML</h4><ul><li>LLMs &amp; generative AI</li><li>RAG &amp; vector search</li><li>Machine learning</li><li>Statistical modelling</li><li>Prompt engineering</li></ul></div>
+        <div class="skill"><h4>Data</h4><ul><li>Python</li><li>SQL / NoSQL</li><li>Data pipelines / ETL</li><li>Power BI · Dash/Plotly</li><li>Large-scale datasets</li></ul></div>
+        <div class="skill"><h4>Engineering</h4><ul><li>API design</li><li>CI/CD · Docker</li><li>Azure</li><li>SQL Server</li><li>End-to-end delivery</li></ul></div>
+        <div class="skill"><h4>Working style</h4><ul><li>Concept → production</li><li>Process improvement</li><li>Stakeholder alignment</li><li>Delivering in ambiguity</li><li>Extreme ownership</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec contact" id="contact">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow" style="justify-content:center">05 — Contact</p>
+        <h2>Let's build something<br>worth shipping.</h2>
+        <p>Open to AI product, BI/automation and continuous-improvement roles. The fastest way to reach me is email.</p>
+        <div class="cta" style="justify-content:center;animation:none;opacity:1">
+          <a class="btn solid" id="emailBtn" href="mailto:aaroncherian99@gmail.com">aaroncherian99@gmail.com</a>
+          <a class="btn ghost" id="liBtn" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Aaron Cherian — Liverpool, UK</span>
+    <span>Built from scratch · <a href="#top">back to top ↑</a></span>
+  </div>
+</footer>
+
+<!-- COMMAND PALETTE -->
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Command menu">
+  <div class="palbox">
+    <input id="palInput" type="text" placeholder="Type a command or search…  (esc to close)" autocomplete="off" />
+    <div class="pallist" id="palList"></div>
+    <div class="palfoot"><span>↑↓ navigate</span><span>↵ select</span><span>esc close</span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var LINKEDIN_URL = "https://www.linkedin.com/in/cherianaaron"; // <-- replace with your LinkedIn URL
+
+  /* ---- LinkedIn link ---- */
+  var li = document.getElementById("liBtn");
+  if(li) li.href = LINKEDIN_URL;
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* ---- top bar shadow ---- */
+  var bar = document.getElementById("bar");
+  var onScroll = function(){ bar.classList.toggle("scrolled", window.scrollY > 24); };
+  onScroll(); window.addEventListener("scroll", onScroll, {passive:true});
+
+  /* ---- typed line ---- */
+  var phrases = [
+    "I take AI products from concept to production.",
+    "I turn messy operational data into decisions.",
+    "I automate the work nobody wants to do.",
+    "I build the system, then make it measurably better."
+  ];
+  var tt = document.getElementById("tt");
+  if(reduce){ tt.textContent = phrases[0]; }
+  else {
+    var pi=0, ci=0, del=false;
+    (function loop(){
+      var p = phrases[pi];
+      tt.textContent = p.slice(0, ci);
+      if(!del && ci < p.length){ ci++; setTimeout(loop, 38); }
+      else if(!del && ci === p.length){ del=true; setTimeout(loop, 1900); }
+      else if(del && ci > 0){ ci--; setTimeout(loop, 18); }
+      else { del=false; pi=(pi+1)%phrases.length; setTimeout(loop, 320); }
+    })();
+  }
+
+  /* ---- oscilloscope hero canvas ---- */
+  var cv = document.getElementById("scope"), ctx = cv.getContext("2d");
+  var W=0,H=0,dpr=Math.min(window.devicePointerRatio||window.devicePixelRatio||1,2);
+  var pointer={x:-9999,y:0,active:false}, t=0;
+  function size(){ var r=cv.getBoundingClientRect(); W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  size(); window.addEventListener("resize", size);
+  var hero=document.getElementById("hero");
+  hero.addEventListener("pointermove", function(e){ var r=cv.getBoundingClientRect(); pointer.x=e.clientX-r.left; pointer.y=e.clientY-r.top; pointer.active=true; });
+  hero.addEventListener("pointerleave", function(){ pointer.active=false; });
+
+  function wave(){
+    ctx.clearRect(0,0,W,H);
+    // faint baseline grid
+    ctx.globalAlpha=1;
+    var midY=H*0.5;
+    // multiple phosphor traces
+    var traces=[{a:1,col:"rgba(255,180,84,",w:1.6},{a:.45,col:"rgba(91,210,230,",w:1}];
+    for(var k=0;k<traces.length;k++){
+      var tr=traces[k];
+      ctx.beginPath();
+      for(var x=0;x<=W;x+=4){
+        var infl=0;
+        if(pointer.active){ var dx=(x-pointer.x)/120; infl=Math.exp(-dx*dx)*((midY-pointer.y)); }
+        var base=Math.sin((x*0.012)+t*1.6+k*1.1)*14 + Math.sin((x*0.03)-t*2.1)*6;
+        var amp = (pointer.active?1:0.55);
+        var y = midY + base*amp + infl*0.9*(k===0?1:.5);
+        if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=tr.col+(0.5*tr.a)+")";
+      ctx.lineWidth=tr.w;
+      ctx.shadowColor=tr.col+"0.5)"; ctx.shadowBlur=k===0?14:6;
+      ctx.stroke();
+      ctx.shadowBlur=0;
+    }
+    // moving readout dots
+    if(pointer.active){
+      ctx.beginPath();
+      ctx.arc(pointer.x, midY-(pointer.y-midY)*0.0, 0,0,0);
+    }
+    t+=0.016;
+    raf=requestAnimationFrame(wave);
+  }
+  var raf;
+  if(!reduce){ wave(); }
+  else {
+    // static faint trace
+    ctx.beginPath(); var m=H*0.5;
+    for(var x=0;x<=W;x+=6){ var y=m+Math.sin(x*0.02)*8; if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
+    ctx.strokeStyle="rgba(255,180,84,0.25)"; ctx.lineWidth=1.4; ctx.stroke();
+  }
+
+  /* ---- coord readout ---- */
+  var coord=document.getElementById("coord");
+  window.addEventListener("pointermove", function(e){
+    coord.textContent = "x"+String(Math.round(e.clientX)).padStart(3,"0")+" y"+String(Math.round(e.clientY)).padStart(3,"0");
+  });
+
+  /* ---- card glow follow ---- */
+  document.querySelectorAll(".card").forEach(function(c){
+    c.addEventListener("pointermove", function(e){ var r=c.getBoundingClientRect(); c.style.setProperty("--mx",(e.clientX-r.left)+"px"); c.style.setProperty("--my",(e.clientY-r.top)+"px"); });
+  });
+
+  /* ---- reveal on scroll ---- */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} });
+  }, {threshold:.14});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  /* ---- metric count up ---- */
+  var mDone=false;
+  var mObs=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting && !mDone){ mDone=true;
+        document.querySelectorAll("#metrics .n").forEach(function(n){
+          var to=parseFloat(n.getAttribute("data-to")), pre=n.getAttribute("data-prefix")||"", suf=n.getAttribute("data-suffix")||"";
+          if(reduce){ n.textContent=pre+to+suf; return; }
+          var st=null;
+          function go(ts){ if(!st)st=ts; var p=Math.min((ts-st)/1100,1); var e=1-Math.pow(1-p,3); n.textContent=pre+Math.round(to*e)+suf; if(p<1)requestAnimationFrame(go); }
+          requestAnimationFrame(go);
+        });
+      }
+    });
+  }, {threshold:.4});
+  var met=document.getElementById("metrics"); if(met) mObs.observe(met);
+
+  /* ---- timeline accordion ---- */
+  document.querySelectorAll("#timeline .row button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var open = btn.getAttribute("aria-expanded")==="true";
+      btn.setAttribute("aria-expanded", String(!open));
+      var det = btn.parentElement.querySelector(".detail");
+      det.style.maxHeight = open ? "0px" : (det.querySelector(".inner").offsetHeight+8)+"px";
+    });
+  });
+
+  /* ---- command palette ---- */
+  var pal=document.getElementById("pal"), input=document.getElementById("palInput"), list=document.getElementById("palList");
+  var cmds=[
+    {ic:"›", lb:"Selected work", hint:"section", run:function(){go("#work");}},
+    {ic:"›", lb:"Track record", hint:"section", run:function(){go("#experience");}},
+    {ic:"›", lb:"Toolkit", hint:"section", run:function(){go("#skills");}},
+    {ic:"@", lb:"Copy email address", hint:"clipboard", run:function(){copy("aaroncherian99@gmail.com","Email copied");}},
+    {ic:"#", lb:"Copy phone number", hint:"clipboard", run:function(){copy("+44 7767 931159","Phone copied");}},
+    {ic:"↓", lb:"Download CV (PDF)", hint:"file", run:function(){document.getElementById("cvBtn").click();}},
+    {ic:"in", lb:"Open LinkedIn", hint:"external", run:function(){window.open(LINKEDIN_URL,"_blank","noopener");}},
+    {ic:"✉", lb:"Email Aaron now", hint:"mailto", run:function(){window.location.href="mailto:aaroncherian99@gmail.com";}}
+  ];
+  var active=0, filtered=cmds.slice();
+  function render(){
+    list.innerHTML="";
+    filtered.forEach(function(c,i){
+      var d=document.createElement("div"); d.className="palitem"+(i===active?" active":"");
+      d.innerHTML='<span class="ic">'+c.ic+'</span><span class="lb">'+c.lb+'</span><span class="hint">'+c.hint+'</span>';
+      d.addEventListener("click", function(){ c.run(); close(); });
+      list.appendChild(d);
+    });
+  }
+  function open(){ pal.classList.add("open"); input.value=""; filtered=cmds.slice(); active=0; render(); setTimeout(function(){input.focus();},20); }
+  function close(){ pal.classList.remove("open"); }
+  function go(sel){ close(); var el=document.querySelector(sel); if(el) el.scrollIntoView({behavior: reduce?"auto":"smooth"}); }
+  function copy(txt,msg){ navigator.clipboard && navigator.clipboard.writeText(txt); toast(msg); close(); }
+  function toast(msg){
+    var tEl=document.createElement("div"); tEl.textContent=msg;
+    tEl.style.cssText="position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--amber);color:#191205;font-family:var(--mono);font-size:13px;padding:.7em 1.2em;border-radius:10px;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.4)";
+    document.body.appendChild(tEl); setTimeout(function(){tEl.style.transition="opacity .4s";tEl.style.opacity="0";},1400); setTimeout(function(){tEl.remove();},1850);
+  }
+  document.getElementById("palTrigger").addEventListener("click", open);
+  window.addEventListener("keydown", function(e){
+    if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="k"){ e.preventDefault(); pal.classList.contains("open")?close():open(); }
+    if(!pal.classList.contains("open")) return;
+    if(e.key==="Escape") close();
+    else if(e.key==="ArrowDown"){ e.preventDefault(); active=Math.min(active+1,filtered.length-1); render(); }
+    else if(e.key==="ArrowUp"){ e.preventDefault(); active=Math.max(active-1,0); render(); }
+    else if(e.key==="Enter"){ e.preventDefault(); if(filtered[active]) filtered[active].run(); }
+  });
+  input.addEventListener("input", function(){
+    var q=input.value.toLowerCase().trim();
+    filtered = cmds.filter(function(c){ return c.lb.toLowerCase().indexOf(q)>-1 || c.hint.indexOf(q)>-1; });
+    active=0; render();
+  });
+  pal.addEventListener("click", function(e){ if(e.target===pal) close(); });
+
+  /* ---- copy email on contact click without blocking mailto ---- */
+})();
+</script>
+</body>
+</html>
