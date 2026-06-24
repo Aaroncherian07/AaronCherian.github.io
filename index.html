@@ -134,6 +134,15 @@
   .skill ul{list-style:none; margin:0; padding:0;}
   .skill li{color:var(--muted); font-size:.95rem; padding:.32em 0;}
 
+  /* ---- reading ---- */
+  .books{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .book{display:flex; gap:1rem; padding:1.1rem 1.2rem; background:var(--panel); border:1px solid var(--line); border-radius:12px; align-items:flex-start; transition:border-color .25s, transform .25s;}
+  .book:hover{border-color:var(--line2); transform:translateY(-3px);}
+  .book .num{font-family:var(--mono); font-size:11px; color:var(--faint); padding-top:.35em;}
+  .book h4{font-family:var(--display); font-weight:600; font-size:1.06rem; margin:0;}
+  .book .au{font-family:var(--mono); font-size:11.5px; color:var(--amber); letter-spacing:.02em; margin-top:.15rem;}
+  .book p{margin:.45rem 0 0; color:var(--muted); font-size:.9rem; line-height:1.5;}
+
   /* ---- contact ---- */
   .contact{text-align:center;}
   .contact h2{font-family:var(--display); font-weight:700; font-size:clamp(2rem,6vw,3.6rem); letter-spacing:-.02em; margin:0 0 .4em; line-height:1.04;}
@@ -172,6 +181,7 @@
     .cards{grid-template-columns:1fr;}
     .skills{grid-template-columns:1fr;}
     .metrics{grid-template-columns:1fr;}
+    .books{grid-template-columns:1fr;}
     .status{display:none;}
     .kbd{display:none;}
   }
@@ -355,11 +365,29 @@
     </div>
   </section>
 
+  <!-- READING -->
+  <section class="sec" id="reading">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">05 — Reading</p><h2>On the shelf</h2></div>
+        <p>The project, product and continuous-improvement thinking I keep returning to.</p>
+      </div>
+      <div class="books reveal">
+        <div class="book"><span class="num">01</span><div><h4>Inspired</h4><div class="au">Marty Cagan</div><p>How strong product teams discover and build things people actually want.</p></div></div>
+        <div class="book"><span class="num">02</span><div><h4>The Lean Startup</h4><div class="au">Eric Ries</div><p>Build–measure–learn and validated learning over guesswork.</p></div></div>
+        <div class="book"><span class="num">03</span><div><h4>The Goal</h4><div class="au">Eliyahu M. Goldratt</div><p>The Theory of Constraints — the continuous-improvement classic, as a novel.</p></div></div>
+        <div class="book"><span class="num">04</span><div><h4>The Phoenix Project</h4><div class="au">Gene Kim, Kevin Behr, George Spafford</div><p>Flow, bottlenecks and delivery, told through an IT turnaround.</p></div></div>
+        <div class="book"><span class="num">05</span><div><h4>Scrum</h4><div class="au">Jeff Sutherland</div><p>Agile delivery from one of the people who created it.</p></div></div>
+        <div class="book"><span class="num">06</span><div><h4>The Mythical Man-Month</h4><div class="au">Frederick P. Brooks Jr.</div><p>Why adding people to a late project makes it later — still true.</p></div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="sec contact" id="contact">
     <div class="wrap">
       <div class="reveal">
-        <p class="eyebrow" style="justify-content:center">05 — Contact</p>
+        <p class="eyebrow" style="justify-content:center">06 — Contact</p>
         <h2>Let's build something<br>worth shipping.</h2>
         <p>Open to AI product, BI/automation and continuous-improvement roles. The fastest way to reach me is email.</p>
         <div class="cta" style="justify-content:center;animation:none;opacity:1">
@@ -525,6 +553,7 @@
     {ic:"›", lb:"Selected work", hint:"section", run:function(){go("#work");}},
     {ic:"›", lb:"Track record", hint:"section", run:function(){go("#experience");}},
     {ic:"›", lb:"Toolkit", hint:"section", run:function(){go("#skills");}},
+    {ic:"›", lb:"Reading list", hint:"section", run:function(){go("#reading");}},
     {ic:"@", lb:"Copy email address", hint:"clipboard", run:function(){copy("aaroncherian99@gmail.com","Email copied");}},
     {ic:"#", lb:"Copy phone number", hint:"clipboard", run:function(){copy("+44 7767 931159","Phone copied");}},
     {ic:"↓", lb:"Download CV (PDF)", hint:"file", run:function(){document.getElementById("cvBtn").click();}},
